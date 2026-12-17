@@ -7,8 +7,18 @@ permissions:
   contents: read
 jobs:
   install:
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - cask: limitwen
+            app: Limitwen.app
+            executable: Limitwen
+          - cask: monitor-dock-brightness
+            app: Monitor Dock Brightness.app
+            executable: MonitorDockBrightness
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Install notarized app into Applications and uninstall cleanly
@@ -16,15 +26,16 @@ jobs:
           HOMEBREW_NO_AUTO_UPDATE: '1'
           HOMEBREW_NO_INSTALL_CLEANUP: '1'
         run: |
-          brew tap-new limitwen/ci
-          mkdir -p "$(brew --repository)/Library/Taps/limitwen/homebrew-ci/Casks"
-          cp Casks/limitwen.rb "$(brew --repository)/Library/Taps/limitwen/homebrew-ci/Casks/limitwen.rb"
+          brew tap-new local/ci
+          mkdir -p "$(brew --repository)/Library/Taps/local/homebrew-ci/Casks"
+          cp "Casks/${{ matrix.cask }}.rb" "$(brew --repository)/Library/Taps/local/homebrew-ci/Casks/"
           appdir="$RUNNER_TEMP/Applications"
-          brew install --cask limitwen/ci/limitwen --appdir="$appdir"
-          python3 scripts/check-cask.py limitwen/ci/limitwen
-          test -x "$appdir/Limitwen.app/Contents/MacOS/Limitwen"
-          codesign --verify --deep --strict "$appdir/Limitwen.app"
-          xcrun stapler validate "$appdir/Limitwen.app"
-          spctl --assess --type execute --verbose=2 "$appdir/Limitwen.app"
-          brew uninstall --cask limitwen/ci/limitwen
-          test ! -e "$appdir/Limitwen.app"
+          app="$appdir/${{ matrix.app }}"
+          brew install --cask "local/ci/${{ matrix.cask }}" --appdir="$appdir"
+          python3 scripts/check-cask.py "local/ci/${{ matrix.cask }}"
+          test -x "$app/Contents/MacOS/${{ matrix.executable }}"
+          codesign --verify --deep --strict "$app"
+          xcrun stapler validate "$app"
+          spctl --assess --type execute --verbose=2 "$app"
+          brew uninstall --cask "local/ci/${{ matrix.cask }}"
+          test ! -e "$app"

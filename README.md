@@ -22,6 +22,16 @@ brew install --cask limitwen
 
 If you installed the earlier source formula, first run `brew uninstall --formula limitwen`, then install the cask. Existing app preferences are preserved. If you manually copied an app into Applications, move that copy aside before installing; the cask will not overwrite an unrelated existing app.
 
+## Monitor Dock Brightness
+
+[Monitor Dock Brightness](https://github.com/uzair166/monitor-dock-brightness) controls an external monitor's real brightness, contrast and volume from the menu bar and keyboard, even when the monitor is connected through a USB-C dock or hub.
+
+```sh
+brew install --cask uzair166/tap/monitor-dock-brightness
+```
+
+Open **Monitor Dock Brightness** from **Applications**. The cask also links the `monitor-dock-brightness` command-line tool. Apple silicon, macOS 14+, Developer ID signed and notarized.
+
 ## Update and uninstall
 
 Quit Limitwen from its menu-bar menu before updating:
