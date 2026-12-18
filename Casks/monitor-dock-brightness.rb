@@ -1,6 +1,6 @@
 cask "monitor-dock-brightness" do
-  version "0.3.1"
-  sha256 "06c96a16eeb0e19a30753c9820087651cb5b34bf2fca9c036bb5b43bcb6ec99d"
+  version "0.3.2"
+  sha256 "95b5a3e0953cbbb850396fdf1c51c9788beb124831d4f6626f91bbffa420aff5"
 
   url "https://github.com/uzair166/monitor-dock-brightness/releases/download/v#{version}/MonitorDockBrightness-#{version}.zip"
   name "Monitor Dock Brightness"
